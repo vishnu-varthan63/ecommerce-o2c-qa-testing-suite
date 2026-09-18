@@ -1,0 +1,28 @@
+TC_ID,Module,Technique,Scenario,Expected_Result,Status
+TC-01,Checkout & Lock,Positive,Lock 1 unit when ATP=5,Locked; ATP becomes 4,Pass
+TC-02,Checkout & Lock,Boundary,Lock exact ATP=5 units,Locked; ATP becomes 0,Pass
+TC-03,Checkout & Lock,Boundary,Lock ATP+1=6 units,Blocked OUT_OF_STOCK,Pass
+TC-04,Checkout & Lock,Boundary,Lock 0 units,Blocked INVALID_QTY,Pass
+TC-05,Checkout & Lock,Negative,Lock -2 units,Blocked INVALID_QTY,Pass
+TC-06,Checkout & Lock,Negative,Order out-of-stock SKU-102,Blocked OUT_OF_STOCK,Pass
+TC-07,Checkout & Lock,Functional,Expire 15m lock restores ATP,ATP restored to 5,Pass
+TC-08,Checkout & Lock,Functional,Duplicate idempotency_key submit,Single order returned,Pass
+TC-09,Checkout & Lock,Positive,Serviceable PIN 600001,Allowed,Pass
+TC-10,Checkout & Lock,Negative,Unserviceable PIN 999999,Blocked UNSERVICEABLE_PIN,Pass
+TC-11,Checkout & Lock,Negative,Invalid 5-digit PIN 60001,Blocked,Pass
+TC-12,Rule Engine,Positive,Prepaid 4500 fraud 12,Auto-approved READY_FOR_WMS,Pass
+TC-13,Rule Engine,Boundary,Prepaid 24999 fraud 39,Auto-approved READY_FOR_WMS,Pass
+TC-14,Rule Engine,Boundary,Prepaid 25000 fraud 10,Routed EXCEPTION_HOLD,Pass
+TC-15,Rule Engine,Boundary,COD 10000 boundary,Routed HIGH_COD hold,Pass
+TC-16,Rule Engine,Boundary,Fraud score 40 boundary,Routed FRAUD_RISK hold,Pass
+TC-17,Rule Engine,Boundary,B2B order > credit limit,Routed CREDIT_LIMIT hold,Pass
+TC-18,Rule Engine,Negative,Remark empty blocked,Error REMARK_TOO_SHORT,Pass
+TC-19,Rule Engine,Boundary,Remark 9 chars blocked,Error REMARK_TOO_SHORT,Pass
+TC-20,Rule Engine,Boundary,Remark 10 chars allowed,Approved READY_FOR_WMS,Pass
+TC-21,Rule Engine,Functional,Reject prepaid triggers refund,Refund=True & ATP restored,Pass
+TC-22,GST Invoicing,Positive,Intrastate TN->TN tax split,50/50 CGST+SGST,Pass
+TC-23,GST Invoicing,Positive,Interstate TN->KA tax split,100% IGST,Pass
+TC-24,GST Invoicing,Functional,Sequential invoice numbering,INV/FY26-27/000001..002,Pass
+TC-25,Tracking & Cancel,Functional,Cancel before pack prepaid,Cancelled + refund triggered,Pass
+TC-26,Tracking & Cancel,Functional,Cancel before pack COD,Cancelled; no refund,Pass
+TC-27,Tracking & Cancel,Negative,Cancel after PACKED blocked,Error CANCELLATION_CUTOFF_PASSED,Pass
